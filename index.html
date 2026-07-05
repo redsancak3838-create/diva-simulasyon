@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DİVA - Dijital Devlet Asistanı</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #chat-container {
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #chat-header {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        #chat-window {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .bot-message {
+            align-self: flex-start;
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 85%;
+        }
+        .bot-message img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #218838;
+        }
+        .btn-reset {
+            background: #dc3545;
+        }
+        .btn-reset:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="chat-header">DİVA - Yapay Zekâ Dönüşüm Asistanı</div>
+    <div id="chat-window">
+        <!-- Adımlar dinamik olarak buraya gelecek -->
+    </div>
+</div>
+<script>
+    const chatWindow = document.getElementById('chat-window');
+
+    // Adım 1: e-Devlet Giriş Ekranı
+    function adim1_eDevlet() {
+        chatWindow.innerHTML = `
+            <div class="bot-message">
+                <p><strong>Sistem:</strong> e-Devlet Kapısı Giriş Sayfası</p>
+                <img src="https://i.hizliresim.com/4qdh19r.png" alt="e-Devlet Giriş Ekranı">
+                <button class="btn" onclick="adim2_DivaAsistan()">Sonuç İçin Tıkla</button>
+            </div>
+        `;
+        autoScroll();
+    }
+
+    // Adım 2: Güvenli Giriş & DİVA Asistanı
+    function adim2_DivaAsistan() {
+        chatWindow.innerHTML += `
+            <div class="bot-message" style="margin-top: 15px;">
+                <p><strong>DİVA:</strong> Kimlik doğrulama başarılı. Yapay zekâ destekli DİVA sistemine aktarılıyorsunuz...</p>
+                <img src="https://i.hizliresim.com/s12qepg.png" alt="DİVA Asistanı">
+                <button class="btn" onclick="adim3_SonucEkrani()">Sonucu Görüntüle</button>
+            </div>
+        `;
+        autoScroll();
+    }
+
+    // Adım 3: DİVA Sonuç Belgesi (Döngü Butonu)
+    function adim3_SonucEkrani() {
+        chatWindow.innerHTML += `
+            <div class="bot-message" style="margin-top: 15px;">
+                <p><strong>Sistem:</strong> Resmi DİVA Sonuç Belgesi Oluşturuldu.</p>
+                <img src="https://i.hizliresim.com/pmlkrrs.png" alt="DİVA Sonuç Belgesi">
+                <button class="btn btn-reset" onclick="sistemiSifirla()">Yeni Sorgu (Başa Dön)</button>
+            </div>
+        `;
+        autoScroll();
+    }
+
+    // Döngüyü Kapatan Sihirli Fonksiyon
+    function sistemiSifirla() {
+        chatWindow.innerHTML = ""; // Ekranı temizle
+        adim1_eDevlet(); // En baştaki adıma geri fırlat
+    }
+
+    function autoScroll() {
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    // Tarayıcı açılınca sistemi otomatik başlat
+    window.onload = adim1_eDevlet;
+</script>
+
+</body>
+</html>
